@@ -14,6 +14,7 @@
 #include <linux/sfp.h>
 #include <linux/mii.h>
 #include <linux/mdio.h>
+#include "phylib.h"
 
 #include <asm/mach-rtl838x/mach-rtl83xx.h>
 #include "rtl83xx-phy.h"
@@ -59,7 +60,9 @@ static const struct firmware rtl838x_8218b_fw;
 
 static inline struct phy_device *get_package_phy(struct phy_device *phydev, int port)
 {
-	return mdiobus_get_phy(phydev->mdio.bus, phydev->shared->base_addr + port);
+	int base_addr = phydev->mdio.addr & ~7;
+
+	return mdiobus_get_phy(phydev->mdio.bus, base_addr + port);
 }
 
 static inline struct phy_device *get_base_phy(struct phy_device *phydev)
