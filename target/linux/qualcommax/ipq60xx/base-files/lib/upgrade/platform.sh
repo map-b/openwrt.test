@@ -122,6 +122,8 @@ platform_do_upgrade() {
 		;;
 	qihoo,360v6)
 		CI_UBIPART="rootfs_1"
+		remove_oem_ubi_volume wifi_fw
+		remove_oem_ubi_volume ubi_rootfs
 		alfa_bootconfig_rootfs_rotate "0:bootconfig" "148"
 		nand_do_upgrade "$1"
 		;;
