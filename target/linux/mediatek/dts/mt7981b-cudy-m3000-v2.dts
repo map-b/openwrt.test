@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+/dts-v1/;
+
+#include "mt7981b-cudy-m3000.dtsi"
+
+/ {
+	model = "Cudy M3000 v2";
+	compatible = "cudy,m3000-v2", "mediatek,mt7981b";
+};
